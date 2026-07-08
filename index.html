@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แนวทางคัดเลือกผู้แทนนักเรียนไทย | ดาวน์โหลดเอกสาร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #16233f;
+    --navy-2: #1f3564;
+    --slate: #4a5568;
+    --paper: #eceae4;
+    --paper-2: #e2e0d8;
+    --gold: #d9a441;
+    --gold-light: #f0cf7e;
+    --orange: #e8791a;
+    --orange-2: #ff9d3f;
+    --ribbon-red: #c23b3b;
+    --ribbon-blue: #24427a;
+    --ink-chalk: rgba(22,35,63,0.16);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0;
+    background: var(--paper);
+    font-family:'Sarabun', sans-serif;
+    color: var(--navy);
+    overflow-x:hidden;
+  }
+
+  .page{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    width:100%;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(255,255,255,0.5), transparent 45%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    padding: 64px 24px 90px;
+    overflow:hidden;
+    border-bottom: 1px solid rgba(22,35,63,0.08);
+  }
+
+  .chalk-doodles{
+    position:absolute; inset:0;
+    z-index:0;
+    opacity:0.5;
+    pointer-events:none;
+  }
+
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:980px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    gap:40px;
+  }
+
+  /* Medal */
+  .medal-wrap{
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.18));
+  }
+
+  .medal-svg{ width:150px; height:auto; }
+
+  .hero-text{ flex:1; min-width:0; }
+
+  .eyebrow{
+    font-family:'Kanit', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.14em;
+    color: var(--orange);
+    text-transform:uppercase;
+    margin:0 0 6px;
+  }
+
+  h1.title{
+    font-family:'Kanit', sans-serif;
+    font-weight:800;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height:1.25;
+    color: var(--navy);
+    margin:0 0 8px;
+  }
+
+  .sub1{
+    font-family:'Sarabun', sans-serif;
+    font-weight:400;
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--slate);
+    margin:0 0 6px;
+  }
+
+  .sub2{
+    font-family:'Kanit', sans-serif;
+    font-weight:700;
+    font-size: clamp(20px, 3vw, 28px);
+    background: linear-gradient(90deg, var(--navy-2), var(--ribbon-blue));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin:0 0 6px;
+  }
+
+  .sub3{
+    font-family:'Sarabun', sans-serif;
+    font-size: clamp(15px, 2vw, 17px);
+    color: var(--slate);
+    margin:0;
+  }
+
+  .badge-line{
+    display:inline-block;
+    margin-top:22px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-2));
+    color:#fff;
+    font-family:'Kanit', sans-serif;
+    font-weight:500;
+    font-size:14px;
+    padding:10px 20px;
+    border-radius:999px;
+    box-shadow: 0 6px 16px rgba(232,121,26,0.35);
+  }
+
+  /* ================= CARD SECTION ================= */
+  .content{
+    width:100%;
+    max-width:760px;
+    margin: -46px auto 60px;
+    padding: 0 24px;
+    position:relative;
+    z-index:3;
+  }
+
+  .card{
+    background:#fff;
+    border-radius:20px;
+    box-shadow: 0 20px 50px rgba(22,35,63,0.14), 0 2px 6px rgba(22,35,63,0.06);
+    padding: 40px 36px;
+    border: 1px solid rgba(22,35,63,0.06);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:6px;
+    background: linear-gradient(90deg, var(--ribbon-red), #fff 33%, var(--ribbon-blue) 66%, var(--gold));
+  }
+
+  .doc-row{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:28px;
+  }
+
+  .doc-icon{
+    flex-shrink:0;
+    width:56px; height:56px;
+    border-radius:14px;
+    background: linear-gradient(135deg, var(--navy-2), var(--navy));
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .doc-icon svg{ width:28px; height:28px; }
+
+  .doc-meta h2{
+    font-family:'Kanit', sans-serif;
+    font-weight:600;
+    font-size:19px;
+    margin:0 0 4px;
+    color: var(--navy);
+  }
+
+  .doc-meta p{
+    margin:0;
+    font-size:14px;
+    color: var(--slate);
+  }
+
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:28px;
+  }
+
+  .tag{
+    font-size:13px;
+    font-family:'Kanit', sans-serif;
+    font-weight:400;
+    padding:6px 14px;
+    border-radius:999px;
+    background: var(--paper);
+    color: var(--navy-2);
+    border:1px solid rgba(22,35,63,0.08);
+  }
+
+  .divider{
+    height:1px;
+    background: repeating-linear-gradient(90deg, rgba(22,35,63,0.15) 0, rgba(22,35,63,0.15) 6px, transparent 6px, transparent 12px);
+    margin: 0 0 28px;
+  }
+
+  .download-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    width:100%;
+    padding:18px 24px;
+    border:none;
+    border-radius:14px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-2));
+    color:#fff;
+    font-family:'Kanit', sans-serif;
+    font-weight:600;
+    font-size:18px;
+    cursor:pointer;
+    text-decoration:none;
+    box-shadow: 0 10px 24px rgba(232,121,26,0.35);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .download-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(232,121,26,0.42);
+  }
+
+  .download-btn:active{
+    transform: translateY(0px) scale(0.99);
+  }
+
+  .download-btn svg{
+    width:20px; height:20px;
+    flex-shrink:0;
+  }
+
+  .note{
+    text-align:center;
+    font-size:13px;
+    color: var(--slate);
+    margin: 16px 0 0;
+  }
+
+  .note a{
+    color: var(--navy-2);
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px solid var(--navy-2);
+  }
+
+  footer{
+    text-align:center;
+    padding: 0 24px 48px;
+    color: var(--slate);
+    font-size:13px;
+    max-width:760px;
+  }
+
+  footer .org{
+    font-family:'Kanit', sans-serif;
+    font-weight:500;
+    color: var(--navy);
+    margin-bottom:4px;
+  }
+
+  @media (max-width:640px){
+    .hero-inner{
+      flex-direction:column;
+      text-align:center;
+      gap:20px;
+    }
+    .card{ padding:28px 22px; }
+    .doc-row{ flex-direction:column; text-align:center; }
+    .content{ margin-top:-34px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="hero">
+    <svg class="chalk-doodles" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">
+      <g stroke="var(--ink-chalk)" fill="none" stroke-width="2">
+        <path d="M60 380 L160 260 L230 340 Z"/>
+        <text x="55" y="400" font-size="14" fill="var(--ink-chalk)" stroke="none" font-family="Kanit">R</text>
+        <path d="M120 330 Q160 310 190 330" />
+        <text x="720" y="90" font-size="13" fill="var(--ink-chalk)" stroke="none">tan θ = B sinθ / (A + B cosθ)</text>
+        <text x="700" y="440" font-size="13" fill="var(--ink-chalk)" stroke="none">R = √(A² + B² + 2AB cosθ)</text>
+        <circle cx="880" cy="150" r="34"/>
+        <path d="M880 116 L880 184 M846 150 L914 150"/>
+        <path d="M180 90 Q220 60 260 90 Q300 120 340 90"/>
+      </g>
+    </svg>
+
+    <div class="hero-inner">
+      <div class="medal-wrap">
+        <svg class="medal-svg" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+          <path d="M75 10 L75 90 L100 75 L125 90 L125 10 Z" fill="var(--ribbon-blue)"/>
+          <path d="M75 10 L88 10 L88 90 L75 90 Z" fill="#fff"/>
+          <path d="M112 10 L125 10 L125 90 L112 90 Z" fill="var(--ribbon-red)"/>
+          <circle cx="100" cy="165" r="78" fill="var(--gold)"/>
+          <circle cx="100" cy="165" r="78" fill="none" stroke="#b3812a" stroke-width="4"/>
+          <circle cx="100" cy="165" r="62" fill="none" stroke="#f3dca0" stroke-width="3"/>
+          <g stroke="#8a611f" stroke-width="3" stroke-linecap="round">
+            <line x1="100" y1="115" x2="100" y2="215"/>
+            <line x1="50" y1="165" x2="150" y2="165"/>
+            <line x1="65" y1="130" x2="135" y2="200"/>
+            <line x1="65" y1="200" x2="135" y2="130"/>
+            <line x1="100" y1="115" x2="88" y2="132"/>
+            <line x1="100" y1="115" x2="112" y2="132"/>
+            <line x1="100" y1="215" x2="88" y2="198"/>
+            <line x1="100" y1="215" x2="112" y2="198"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-text">
+        <p class="eyebrow">เอกสารดาวน์โหลด</p>
+        <h1 class="title">แนวทางคัดเลือกผู้แทนนักเรียนไทย</h1>
+        <p class="sub1">เข้าร่วมการแข่งขันทางวิชาการ</p>
+        <p class="sub2">ด้านคณิตศาสตร์และวิทยาศาสตร์</p>
+        <p class="sub3">ระดับนานาชาติ ประจำปี พ.ศ. 2567</p>
+        <span class="badge-line">กลุ่มวิจัยและพัฒนาองค์กรแห่งการเรียนรู้ | สำนักพัฒนานวัตกรรมการจัดการศึกษา</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="card">
+      <div class="doc-row">
+        <div class="doc-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 2h9l5 5v15a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1z" fill="#fff" fill-opacity="0.95"/>
+            <path d="M15 2v5h5" fill="none" stroke="var(--navy-2)" stroke-width="1.4"/>
+            <path d="M8 12h8M8 15h8M8 18h5" stroke="var(--navy-2)" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="doc-meta">
+          <h2>เอกสารแนวทางคัดเลือกผู้แทนนักเรียนไทย</h2>
+          <p>สำหรับเข้าร่วมการแข่งขันโอลิมปิกวิชาการ คณิตศาสตร์และวิทยาศาสตร์ ปี พ.ศ. 2567</p>
+        </div>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">คณิตศาสตร์</span>
+        <span class="tag">วิทยาศาสตร์</span>
+        <span class="tag">ระดับนานาชาติ</span>
+        <span class="tag">พ.ศ. 2567</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <a class="download-btn" id="downloadBtn" href="https://drive.google.com/uc?export=download&id=1BJZSIrFQjXeWaAU0fpgZwLmZ_XxH8DZN" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/>
+          <path d="M7 11l5 5 5-5"/>
+          <path d="M4 19h16"/>
+        </svg>
+        ดาวน์โหลดเอกสาร
+      </a>
+
+      <p class="note">หากปุ่มดาวน์โหลดไม่ทำงาน สามารถเปิดไฟล์ต้นฉบับได้ที่
+        <a href="https://drive.google.com/file/d/1BJZSIrFQjXeWaAU0fpgZwLmZ_XxH8DZN/view" target="_blank" rel="noopener">ปุ่มนี้</a>
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <p class="org">สำนักพัฒนานวัตกรรมการจัดการศึกษา</p>
+    <p>กลุ่มวิจัยและพัฒนาองค์กรแห่งการเรียนรู้</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
